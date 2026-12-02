@@ -56,18 +56,14 @@ public static class CombatResolver
         int hitChance = Mathf.RoundToInt(CalculateHitChance(attacker, defender, weapon, attack) * accuracyMultiplier);
         bool isHit = Random.Range(0, 100) < hitChance;
 
+        // 효과음은 여기서 재생하지 않는다 — 결과가 실제로 적용되는 곳(UnitBase)에서 CombatSfx.Play()로 재생
         if (!isHit)
-        {
-            AudioManager.Instance.PlaySfx(AudioManager.Instance.library.missWhiff);
-            return CombatResult.Miss();            
-        }
-            
+            return CombatResult.Miss();
 
         // 2단계: 막기 (공격 기술 vs 방어 기술, 방패 있을 때만)
         if (TryResolveBlock(attacker, defender, weapon))
         {
             Debug.Log($"[{defender.name}] 방패로 막아냈습니다!");
-            AudioManager.Instance.PlaySfx(AudioManager.Instance.library.blockClang);
             return CombatResult.Blocked();
         }
 
@@ -82,9 +78,6 @@ public static class CombatResolver
             Debug.Log($"[{attacker.name}] 치명타! 데미지 {damage}");
         }
 
-
-        AudioManager.Instance.PlaySfx(isCritical ? AudioManager.Instance.library.hitCritical : AudioManager.Instance.library.hitLight);
-
         // 4단계: 상태이상 (disruption vs 맷집)
         if (attack != null && attack.inflictedEffect != StatusEffectType.None)
         {
@@ -94,7 +87,7 @@ public static class CombatResolver
         }
 
 
-        return CombatResult.Hit(damage);
+        return CombatResult.Hit(damage, isCritical);
     }
 
     public static int CalculateHitChance(UnitBase attacker, UnitBase defender, WeaponData weapon, WeaponAttack attack)

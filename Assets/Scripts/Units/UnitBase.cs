@@ -431,6 +431,7 @@ public abstract class UnitBase : MonoBehaviour
                 break;
 
             OnAttackResult?.Invoke(this, target, result);
+            CombatSfx.Play(result); // 실제로 적용되는 결과만 소리 (대상이 쓰러져 건너뛴 추가 공격은 제외)
 
             if (result.IsBlocked)
                 continue;
@@ -493,6 +494,7 @@ public abstract class UnitBase : MonoBehaviour
         WeaponAttack counterAttack = MainHandWeapon?.GetDefaultAttack();
 
         CombatResult result = CombatResolver.Resolve(this, attacker, MainHandWeapon, counterAttack);
+        CombatSfx.Play(result);
 
         if (MainHandWeapon != null && MainHandWeapon.requiresReload)
             ConsumeAmmo(); // 반격도 발사인 건 마찬가지이므로 일반 공격과 동일하게 탄약을 소모시킨다
@@ -517,6 +519,7 @@ public abstract class UnitBase : MonoBehaviour
 
             WeaponAttack attack = attacker.MainHandWeapon?.GetDefaultAttack();
             CombatResult result = CombatResolver.Resolve(attacker, this, attacker.MainHandWeapon, attack);
+            CombatSfx.Play(result);
 
             Debug.Log($"[{attacker.name}] {name}의 이탈에 기회공격!");
 
