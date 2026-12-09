@@ -4,12 +4,6 @@
 
 **[⬇ 최신 버전 다운로드 (Releases)](https://github.com/InheritO/FantasyTactics2D/releases/latest)** — `FantasyTactics_Setup.exe` 설치 파일 (Windows)
 
-<!-- 스크린샷: 메인 메뉴 / 부대 편성 / 전투 화면 이미지를 저장소에 올린 뒤 아래 주석을 풀어 경로를 맞춰 주세요.
-![메인 메뉴](Docs/Screenshots/main.png)
-![부대 편성](Docs/Screenshots/roster.png)
-![전투](Docs/Screenshots/battle.png)
--->
-
 ### 주요 특징
 - **포인트 편성** — 정해진 포인트 안에서 유닛 수와 무기 · 방패 · 방어구를 직접 조합
 - **종족별 개성** — 종족마다 기본 능력치, 종족 특성, 쓸 수 있는 장비가 다름
