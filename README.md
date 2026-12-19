@@ -1,5 +1,11 @@
 # Fantasy Tactics
 
+https://github.com/user-attachments/assets/108b0803-ed08-4191-9c9a-3e0f0501a23c
+
+> 6주 동안 혼자 AI 코딩 도구와 함께 만든 타일 기반 턴제 전술 RPG입니다.
+> 부대 편성부터 AI와의 스커미시 전투까지 플레이할 수 있습니다.
+> 그래픽은 무료 에셋을 활용했으며, 전투 시스템과 코드 구조 설계에 집중한 프로토타입입니다.
+
 인간 · 엘프 · 드워프 · 오크 중 한 종족을 골라 부대를 꾸리고, 타일 위에서 상대 AI와 맞붙는 **턴제 전략 게임**입니다. (Unity 6)
 
 **[⬇ 최신 버전 다운로드 (Releases)](https://github.com/InheritO/FantasyTactics2D/releases/latest)** — `FantasyTactics_Setup.exe` 설치 파일 (Windows)
